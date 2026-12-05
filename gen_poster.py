@@ -84,11 +84,14 @@ def main():
         draw.line((margin, y, content_right, y), fill=RULE, width=1)
     draw.line((margin + col_width + col_gap // 2, grid_top, margin + col_width + col_gap // 2, grid_bottom), fill=RULE, width=1)
 
-    region_font = ImageFont.truetype(SANS_BOLD, 15)
+    region_font = ImageFont.truetype(SANS_BOLD, 19)
     for idx, (region, headline, detail) in enumerate(TILES):
         row, col = divmod(idx, 2)
         x = margin + col * (col_width + col_gap)
         y = grid_top + row * row_height
+        region_width = sum(draw.textlength(char, font=region_font) + 2 for char in region) - 2
+        if region_width > col_width:
+            raise ValueError(f"Region label exceeds tile: {region}")
         letterspaced(draw, (x, y + 24), region, region_font, RED, 2)
 
         selected = None
@@ -107,10 +110,7 @@ def main():
             draw.text((x, headline_y + n * (font.size + gap)), line, font=font, fill=INK)
 
         headline_bottom = headline_y + len(lines) * (font.size + gap) - gap
-        detail_font = ImageFont.truetype(SANS, 20)
-        detail_width = bbox_size(draw, detail, detail_font)[0]
-        if detail_width > col_width:
-            detail_font = fit_line(draw, detail, SANS, 20, 12, col_width)
+        detail_font = fit_line(draw, detail, SANS, 23, 12, col_width)
         detail_y = headline_bottom + 12
         detail_box = draw.textbbox((0, 0), detail, font=detail_font)
         draw.text((x, detail_y - detail_box[1]), detail, font=detail_font, fill=GREY)
