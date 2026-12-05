@@ -1,7 +1,7 @@
 import { copyFile, open } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const source = './entry.png';
+const source = new URL('./entry.png', import.meta.url);
 const output = join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png');
 const file = await open(source, 'r');
 let header;
